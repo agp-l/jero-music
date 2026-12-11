@@ -259,5 +259,6 @@ nav .share-prompt.active .label { display: none; }
 #track-dialog header { display: flex; align-items: center; justify-content: space-between; }
 #track-dialog label { font-size: 1.3rem; }
 #track-dialog select { width: 100%; padding: .6rem; margin: .8rem 0; font: inherit; }
-#track-video iframe { width: 100%; aspect-ratio: 16/9; min-height: 200px; border: 0; }
-#watch-track { display: inline-block; margin-top: .75rem; color: inherit; }
+#track-video { position: fixed; right: 16px; bottom: 4.5rem; width: min(22rem, calc(100vw - 32px)); z-index: 19; }
+#track-video iframe { display: block; width: 100%; aspect-ratio: 16/9; min-height: 200px; border: 0; }
+#watch-track:not([hidden]) { display: inline-block; margin-top: .75rem; color: inherit; }

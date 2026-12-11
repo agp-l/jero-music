@@ -34,7 +34,7 @@ function (loading) {
     player.loop = true;
 
     function playLocal() {
-        if (dialog.open || document.hidden || params.pause) return;
+        if (select.value || document.hidden || params.pause) return;
         return player.play();
     }
 
@@ -47,6 +47,17 @@ function (loading) {
 
     function showTrack() {
         var track = select.options[select.selectedIndex];
+        var watchLink = document.getElementById('watch-track');
+        watchLink.hidden = !track.value;
+        $('.mute-prompt').toggle(!track.value);
+        if (!track.value) {
+            video.replaceChildren();
+            watchLink.removeAttribute('href');
+            resumeLocal();
+            return;
+        }
+
+        player.pause();
         var start = track.dataset.start;
         var frame = document.createElement('iframe');
         frame.title = 'YEYU – ' + track.text;
@@ -55,20 +66,14 @@ function (loading) {
         frame.src = 'https://www.youtube-nocookie.com/embed/' + track.value +
             '?autoplay=1&playsinline=1&start=' + start;
         video.replaceChildren(frame);
-        document.getElementById('watch-track').href =
+        watchLink.href =
             'https://www.youtube.com/watch?v=' + track.value + '&t=' + start + 's';
     }
 
     openTracks.addEventListener('click', function() {
-        player.pause();
         dialog.showModal();
-        showTrack();
     });
     select.addEventListener('change', showTrack);
-    dialog.addEventListener('close', function() {
-        video.replaceChildren();
-        resumeLocal();
-    });
 
     if (isMobile) {
         var fullScreen = function() {
