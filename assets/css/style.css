@@ -1,0 +1,236 @@
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed, 
+figure, figcaption, footer, header, hgroup, 
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video { margin: 0; padding: 0; border: 0; font-size: 100%; font: inherit; vertical-align: baseline; }
+article, aside, details, figcaption, figure, 
+footer, header, hgroup, menu, nav, section { display: block; }
+body { line-height: 1; }
+ol, ul, nav { list-style: none; }
+blockquote, q { quotes: none; }
+blockquote:before, blockquote:after,
+q:before, q:after { content: ''; content: none; }
+table { border-collapse: collapse; border-spacing: 0; }
+a { text-decoration: none; }
+
+/* ==|== Styles ===============================================================
+   Author: Nathan Gordon @gordonnl http://cinemont.com
+   ========================================================================== */
+
+/* ==|== Typography ========================================================= */
+
+@font-face {
+    font-family: 'pablo-icons';
+    src:url('../font/pablo.eot');
+    src:url('../font/pablo.eot?#iefix') format('embedded-opentype'),
+        url('../font/pablo.woff') format('woff'),
+        url('../font/pablo.ttf') format('truetype'),
+        url('../font/pablo.svg#pablo') format('svg');
+    font-weight: normal;
+    font-style: normal;
+}
+
+@font-face {
+    font-family: 'titilliumbold_upright';
+    src: url('../font/titillium-boldupright-webfont.eot');
+    src: url('../font/titillium-boldupright-webfont.eot?#iefix') format('embedded-opentype'),
+         url('../font/titillium-boldupright-webfont.woff2') format('woff2'),
+         url('../font/titillium-boldupright-webfont.woff') format('woff'),
+         url('../font/titillium-boldupright-webfont.ttf') format('truetype'),
+         url('../font/titillium-boldupright-webfont.svg#titilliumbold_upright') format('svg');
+    font-weight: normal;
+    font-style: normal;
+
+}
+
+.icons { font-family: 'pablo-icons'; speak: none; font-weight: normal; font-variant: normal; text-transform: none; -webkit-font-smoothing: antialiased; }
+
+/* ==|== Common ========================================================= */
+
+html { height: 100%; }
+body { height: 100%; font-family: 'titilliumbold_upright', sans-serif; font-size: 12px; text-transform: uppercase; letter-spacing: 0.1em; background: radial-gradient(ellipse at 50% 30%,  #f1cf98 1%,#e6aa3e 70%); overflow: hidden;}
+.dg.ac { text-transform: none; }
+
+* { -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; -webkit-tap-highlight-color:  rgba(255, 255, 255, 0); }
+
+/* ==|== Loader ========================================================= */
+
+.loading { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); -webkit-transform: translate(-50%, -50%); text-align: center; }
+.loading .mask { overflow: hidden; }
+.intro-logo { width: 170px; display: block; }
+.egg { display: block; width: 100px; margin: -10px auto 0; transform: translateY(10px) rotate(-1deg) scaleY(0.98); -webkit-transform: translateY(10px) rotate(-1deg) scaleY(0.98); transform-origin: 50% 100%; -webkit-transform-origin: 50% 100%; }
+.egg-shadow { display: block; position: relative; width: 100px; margin: 0 auto; z-index: -1; opacity: 0.8; transform: scale(0.9); -webkit-transform: scale(0.9); }
+.loader { width: 20px; margin: 10px auto 0; }
+.load-progress { position: relative; color: #fff; font-size: 11px; letter-spacing: 0.05em; margin: 10px 0 0 25px; text-align: left;}
+.load-progress .red { position: absolute; width: 0px; white-space: nowrap; overflow: hidden; top: 0; left: -1px; color: #cd2c24; padding-left: 1px;}
+.load-mobile-prompt { display: none; }
+.mobile .load-mobile-prompt { display: none; color: #fff; font-size: 11px; letter-spacing: 0.08em; margin: 10px auto 0; }
+
+
+/* ==|== Nav =========================================================== */
+
+nav { position: absolute; left: 30px; top: 70%; margin-top: -90px; }
+nav .prompt { display: block; color: rgba(66, 47, 11, 1); position: relative; margin: 30px 0; cursor: pointer; transform: scale(0); -webkit-transform: scale(0); }
+nav .prompt .button { width: 30px; height: 30px; line-height: 30px; text-align: center; border: 1px solid rgba(66, 47, 11, 1); border-radius: 1000px; font-size: 18px; background: rgba(75, 52, 10, 0.1); }
+nav .prompt .label { position: absolute; left: 100%; top: 11px; color: rgba(66, 47, 11, 1); font-size: 10px; white-space: nowrap; margin: 0 10px; display: none; }
+nav .prompt.hover .button { background: rgba(75, 52, 10, 0.2); }
+nav .prompt.hover .label { display: block; }
+nav .prompt.active .button { background: #328c91; border-color: #328c91; color: #fff; }
+nav .prompt.active .label { color: #fff; }
+nav .share-prompt { position: relative; }
+nav .network { display: none; position: absolute; top: 0; left: 0; width: 32px; height: 32px; line-height: 32px; text-align: center; border-radius: 1000px; font-size: 18px; background: #70521a; color: #e6ac41; }
+nav .facebook { left: 84px; }
+nav .twitter { left: 42px; }
+.desktop nav .facebook:hover { background: #3c5a98; color: #fff; }
+.desktop nav .twitter:hover { background: #35beeb; color: #fff; }
+
+nav .mute-prompt .button { font-size: 17px; }
+nav .share-prompt .button { position: relative; width: 29px; padding-left: 1px; height: 29px; padding-top: 1px; }
+nav .adopt-prompt .button { width: 29px; padding-left: 1px; font-size: 20px; }
+nav .mute-prompt.active .button { font-size: 14px; }
+nav .share-prompt.active .label { display: none; }
+.logo { display: none; position: absolute; left: 80%; top: 65%; width: 140px; margin: -50px -70px; }
+
+.mobile nav .prompt { margin: 20px 0; }
+.mobile .logo { width: 170px; margin: -50px -85px; }
+
+/* ==|== 3D ============================================================ */
+
+.pablo {  }
+
+/* ==|== Music ========================================================= */
+
+#ytplayer { position: absolute; right: 100%; top: 0; }
+.mobile #ytplayer { position: absolute; left: 0; top: 0; height: 100%; width: 100%; right: 0; bottom: 0; z-index: 1; opacity: 0; }
+
+/* ==|== Physics ======================================================= */
+
+.debug { display: none; position: absolute; top: 0; left: 0; width: 250px; }
+
+
+
+/* ---- MENU V LEVÉM HORNÍM ROHU ---- */
+.jero-corner-menu {
+    position: absolute;
+    top: 30px;
+    left: 30px;
+    width: 240px; /* Zvětšeno ze 140px na 180px pro většího avatara */
+    height: 240px; /* Zvětšeno ze 140px na 180px */
+    z-index: 100;
+}
+
+
+/* Velký Avatar v rohu */
+.jero-corner-menu .jero-avatar {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    border: 4px solid rgba(204, 136, 34, 0.6);
+    object-fit: cover;
+    position: relative;
+    z-index: 10;
+    box-shadow: 0 8px 20px rgba(204, 136, 34, 0.6);
+    background-color: rgba(255, 255, 255, 0.95); /* Téměř bílé pozadí uvnitř kroužku */
+}
+
+.link-wrapper {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 44px; /* Zmenšené kroužky */
+    height: 44px;
+    margin: -22px 0 0 -22px; /* Vycentrování na střed avatara */
+    z-index: 5;
+}
+
+/* Rozmístění bublinek - zvětšená vzdálenost (185px) kvůli většímu avataru (250px) */
+.pos-1 { transform: rotate(0deg) translateX(175px) rotate(0deg); }   
+.pos-2 { transform: rotate(30deg) translateX(175px) rotate(-30deg); } 
+.pos-3 { transform: rotate(60deg) translateX(175px) rotate(-60deg); } 
+.pos-4 { transform: rotate(90deg) translateX(175px) rotate(-90deg); }
+
+/* ---- TLAČÍTKO ZVUKU (sladění s bublinkami) ---- */
+.mute-prompt .button {
+    width: 44px !important;
+    height: 44px !important;
+    background-color: #ffffff !important;
+    border: 2px solid rgba(204, 136, 34, 0.6) !important; /* Tenčí rámeček (2px) jako u bublinek */
+    border-radius: 50% !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: #000000 !important;
+    font-size: 18px !important; /* Zmenšení původní velké ikony */
+    box-shadow: 0 4px 10px rgba(204, 136, 34, 0.6) !important;
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.2s !important;
+}
+
+/* Hover efekt pro tlačítko zvuku */
+.mute-prompt:hover .button {
+    transform: scale(1.15) !important;
+    box-shadow: 0 6px 15px rgba(204, 136, 34, 0.6) !important;
+}
+
+/* Odstranění starého stínu plameňákova tlačítka */
+.mute-prompt .button::after {
+    display: none !important;
+}
+
+/* ---- VZHLED BUBLINEK (Odkazy v rohu) ---- */
+.link-prompt {
+    width: 100%;
+    height: 100%;
+    background-color: #ffffff;
+    border: 2px solid rgba(204, 136, 34, 0.6); /* Ztenčeno z 3px na 2px */
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #000000;
+    font-size: 22px; /* Menší ikonky */
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(204, 136, 34, 0.6);
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.2s;
+    cursor: pointer;
+}
+
+/* Efekt při najetí myší na bublinku */
+.link-prompt:hover {
+    transform: scale(1.15);
+    box-shadow: 0 6px 15px rgba(204, 136, 34, 0.6);
+}
+
+/* ---- POPISKY BUBLIN (skryté, ukážou se při hoveru) ---- */
+.link-wrapper .label {
+    position: absolute;
+    left: 60px; /* Posunutí přesně napravo od 44px bublinky */
+    top: 50%; /* Vertikální vycentrování */
+    transform: translateY(-50%); /* Dokonalé zarovnání na střed kroužku */
+    background: rgba(255, 255, 255, 0.95);
+    color: #000;
+    padding: 6px 12px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 13px;
+    white-space: nowrap;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease, transform 0.3s ease;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+/* Zobrazení popisku po najetí na odkaz */
+.link-wrapper:hover .label {
+    opacity: 1;
+}
+
+/* DŮLEŽITÉ: Smaž jakékoliv staré pravidlo pro .pos-4 .label, 
+   aby nám neutíkalo pod tlačítko! */
