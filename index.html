@@ -18,7 +18,7 @@
         <meta property="og:description" content="Oficiální stránka hudebníka Jeronýma Kryštofa (Jero). Poslechni si novou hudbu!" />
 
         <link rel="icon" href="assets/img/favicon.ico" />
-        <link href="assets/css/style.css" rel="stylesheet" media="screen" />
+        <link href="assets/css/style.css?v=6" rel="stylesheet" media="screen" />
 
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
@@ -39,10 +39,10 @@
                     <img class="jero-avatar" src="assets/img/img-egg.png?v=2" alt="Jero Avatar">
 
                     <div class="link-wrapper pos-1">
-                        <a class="link-prompt" href="https://www.youtube.com/@YEYU_MUSIC" target="_blank">
-                            <i class="fa-solid fa-globe"></i>
+                        <a class="link-prompt" href="https://www.youtube.com/@YEYU_MUSIC" target="_blank" rel="noopener" aria-label="Kanál YEYU na YouTube">
+                            <svg aria-hidden="true" width="26" height="20" viewBox="0 0 26 20"><rect x="1" y="2" width="24" height="16" rx="5" fill="#ff0033"/><path d="M11 6.5v7l6-3.5z" fill="#fff"/></svg>
                         </a>
-                        <span class="label">Yutube - YEYU_MUSIC </span>
+                        <span class="label">YouTube · YEYU</span>
                     </div>
 
                     <div class="link-wrapper pos-2">
@@ -74,12 +74,26 @@
                 <img class="egg" src="assets/img/img-egg.png?v=3">
                 <img class="egg-shadow" src="assets/img/img-egg_shadow.png?v=3">
             </div>
-            <div class="load-mobile-prompt">Dotkni se a rozjeď to!</div>
+            <button type="button" class="load-mobile-prompt">Přehrát hudbu</button>
             <div class="load-progress">Zesil si zvuk...<div class="red">Zesil si zvuk...</div></div>
             <img class="loader" src="assets/img/img-loader.png?v=3">
         </div>
+        <button id="open-tracks" type="button" hidden>♫ Vybrat skladbu</button>
+        <dialog id="track-dialog" aria-label="Skladby YEYU">
+            <header><label for="track-select">Skladby YEYU</label>
+                <form method="dialog"><button>Zavřít</button></form>
+            </header>
+            <select id="track-select">
+                <option value="rfAVW5mFGV8" data-start="101">Lonely Days Are Gone</option>
+                <option value="ke648qyg4sg" data-start="72">Kotsuka</option>
+                <option value="4pxy0vw2w_w" data-start="107">The Castle</option>
+                <option value="YnjGBXMfp5I" data-start="108">Things Have Changed</option>
+            </select>
+            <div id="track-video"></div>
+            <a id="watch-track" target="_blank" rel="noopener">Otevřít skladbu na YouTube ↗</a>
+        </dialog>
         <div class="scripts">
-            <script data-main="assets/js/app.js?v=5" src="assets/js/lib/require.js?v=5"></script>
+            <script data-main="assets/js/app.js?v=6" src="assets/js/lib/require.js?v=5"></script>
         </div>
     </body>
 </html>

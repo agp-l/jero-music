@@ -20,40 +20,54 @@ requirejs([
 function (loading) {
 
     var isMobile = $('html').hasClass('mobile');
-    var player = null;
+    var player = document.createElement('audio');
+    var dialog = document.getElementById('track-dialog');
+    var select = document.getElementById('track-select');
+    var video = document.getElementById('track-video');
+    var openTracks = document.getElementById('open-tracks');
 
-    player = document.createElement('audio');
-    player.src = 'assets/audio/music.mp3';
     player.preload = 'auto';
-    player.load();
-
-    var firefoxAudioLoad = false;
-
-    player.addEventListener('progress', function() {
-        // console.log('progress')
-        // firefox
-        if ($('html').hasClass('firefox') && !firefoxAudioLoad) {
-            updateLoad();
-            firefoxAudioLoad = true;
-        } 
+    player.addEventListener('loadedmetadata', function() {
+        player.currentTime = player.duration / 2;
     });
+    player.src = 'assets/audio/music.mp3';
+    player.loop = true;
 
-    player.addEventListener('error', function() {
-        // console.log('error');
+    function playLocal() {
+        if (dialog.open || document.hidden || params.pause) return;
+        return player.play();
+    }
+
+    function resumeLocal() {
+        var attempt = playLocal();
+        if (attempt) attempt.catch(function() {
+            if (!dialog.open && !document.hidden) $('.load-mobile-prompt').show();
+        });
+    }
+
+    function showTrack() {
+        var track = select.options[select.selectedIndex];
+        var start = track.dataset.start;
+        var frame = document.createElement('iframe');
+        frame.title = 'YEYU – ' + track.text;
+        frame.allow = 'autoplay; fullscreen; encrypted-media';
+        frame.referrerPolicy = 'strict-origin-when-cross-origin';
+        frame.src = 'https://www.youtube-nocookie.com/embed/' + track.value +
+            '?autoplay=1&playsinline=1&start=' + start;
+        video.replaceChildren(frame);
+        document.getElementById('watch-track').href =
+            'https://www.youtube.com/watch?v=' + track.value + '&t=' + start + 's';
+    }
+
+    openTracks.addEventListener('click', function() {
+        player.pause();
+        dialog.showModal();
+        showTrack();
     });
-
-    player.addEventListener('play', function() {
-        // console.log('play');
-    });
-
-    player.addEventListener('ended', function() {
-        player.play();
-    });
-
-    player.addEventListener('canplay', function() {
-        // console.log('canplay')
-        if ($('html').hasClass('firefox')) return;
-        updateLoad();
+    select.addEventListener('change', showTrack);
+    dialog.addEventListener('close', function() {
+        video.replaceChildren();
+        resumeLocal();
     });
 
     if (isMobile) {
@@ -83,7 +97,7 @@ function (loading) {
             break;
             case 'visible' :
                 if (!forced) return;
-                player.play();
+                resumeLocal();
                 forced = false;
             break;
         }
@@ -92,38 +106,34 @@ function (loading) {
 
     var loaded = function() {
 
-        // Mobile needs a touch to play audio
-        if (isMobile) {
-            $('.load-progress').hide();
-            $('.load-mobile-prompt').show();
-
-            TweenLite.to($('.loader'), 0.5, {opacity: 0, scale: 1.05, ease: Power1.easeInOut});
-
-            var startDownload = function() {
-                $(document).off('touchstart', startDownload);
-                player.play();
-                setTimeout(function() {
-                    loading.exit();
-                }, 500);
-                setTimeout(function() {
-                    engine.enabled = true;
-                }, 1270);
-            };
-            $(document).on('touchstart', startDownload);
-            return;
+        function enterScene() {
+            loading.exit();
+            openTracks.hidden = false;
+            setTimeout(function() { engine.enabled = true; }, 770);
         }
 
-        player.play();
-        setTimeout(function() {
-            loading.exit();
-        }, 500);
-        setTimeout(function() {
-            engine.enabled = true;
-        }, 1270);
+        function requestStart() {
+            $('.load-progress, .loader').hide();
+            $('.load-mobile-prompt').show().one('click', function() {
+                resumeLocal();
+                enterScene();
+            });
+        }
+
+        if (isMobile) {
+            requestStart();
+        } else {
+            var attempt = playLocal();
+            if (attempt) attempt.then(enterScene, function(error) {
+                if (error.name === 'NotAllowedError') requestStart();
+                else enterScene();
+            });
+            else enterScene();
+        }
     };
 
-    // Load items are images, 3d and music
-    var loadItems = 12;
+    // Ten textures and the character model. Audio may require a user gesture.
+    var loadItems = 11;
     var loadedItems = 0;
     var updateLoad = function() {
         loadedItems ++;
@@ -553,7 +563,7 @@ function (loading) {
             drawCanvas(6, 9);
 
             params.pause = false;
-            player.play();
+            resumeLocal();
 
             $('.mute-prompt').toggleClass('active');
             $('.mute-prompt .button').html('&#xe002;');
